@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <title>Coffee Shop TWA</title>
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="tabs">
+                <div class="tab active">Menu</div>
+                <div class="tab">Tarix</div>
+            </div>
+        </header>
+
+        <main class="product-grid">
+            <div class="card" onclick="selectProduct('Espresso', 12000)">
+                <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=200" alt="Espresso">
+                <h3>Espresso</h3>
+                <p>12,000 so'm</p>
+            </div>
+            <div class="card" onclick="selectProduct('Latte', 18000)">
+                <img src="https://images.unsplash.com/photo-1536939459926-301728717817?w=200" alt="Latte">
+                <h3>Latte</h3>
+                <p>18,000 so'm</p>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active">🏠<span>Home</span></div>
+            <div class="nav-item">💳<span>Hamyon</span></div>
+            <div class="nav-item">👤<span>Profil</span></div>
+        </nav>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.MainButton.setText("BUYURTMA BERISH");
+        tg.MainButton.hide();
+
+        let selectedProduct = null;
+
+        function selectProduct(name, price) {
+            selectedProduct = { name, price };
+            tg.MainButton.show();
+            tg.MainButton.setText(`${name} - ${price} so'm`);
+        }
+
+        tg.onEvent('mainButtonClicked', function() {
+            tg.sendData(JSON.stringify(selectedProduct));
+        });
+    </script>
+</body>
+</html>
